@@ -1,0 +1,1 @@
+[[images/vmaas_db_schema.png]]
