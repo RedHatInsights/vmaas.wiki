@@ -12,6 +12,7 @@
     $ curl -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/sync/repo
     $ curl -X GET http://127.0.0.1:8081/api/v1/sync/repo
     $ curl -X GET http://127.0.0.1:8081/api/v1/sync/cve
+    $ curl -X GET http://127.0.0.1:8081/api/v1/sync
 
 ## Input JSON example
 ```json
