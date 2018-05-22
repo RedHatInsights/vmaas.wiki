@@ -39,3 +39,8 @@
 - In future, version `0.1` may get updated with some hotfixes and images rebuilt. Images already deployed in OpenShift instance may not get updated from Docker Hub automatically by default, to update them manually run:
 
         $ ansible-playbook openshift-deployment.yml --tags update-images
+
+## OpenShift additional configuration
+- HAProxy timeout increase
+
+        $ oc annotate route webapp --overwrite haproxy.router.openshift.io/timeout=300s
