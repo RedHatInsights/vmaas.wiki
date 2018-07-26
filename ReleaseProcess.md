@@ -40,6 +40,9 @@
 
         $ ansible-playbook openshift-deployment.yml --tags update-images
 
+## Deleting current OpenShift deployment
+        $ ansible-playbook openshift-deployment.yml --tags down
+
 ## OpenShift additional configuration
 - HAProxy timeout increase
 
