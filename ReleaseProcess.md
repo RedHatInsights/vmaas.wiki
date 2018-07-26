@@ -44,6 +44,6 @@
         $ ansible-playbook openshift-deployment.yml --tags down
 
 ## OpenShift additional configuration
-- HAProxy timeout increase
+- HAProxy timeout increase (prevents HTTP 504 Gateway Timeout errors)
 
         $ oc annotate route webapp --overwrite haproxy.router.openshift.io/timeout=300s
