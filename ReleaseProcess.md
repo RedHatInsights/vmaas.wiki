@@ -40,7 +40,35 @@
 
         $ ansible-playbook openshift-deployment.yml --tags update-images
 
+## Example OpenShift upgrade from version 0.1 to version 0.2
+1. Create the new release:
+
+        $ ./scripts/new-release.sh 0.2
+
+2. Push to Git repo to get images built and available in Docker Hub:
+
+        $ git push origin vmaas-0.2 && git push origin v0.2
+
+3. Switch to `vmaas-0.2` branch:
+
+        $ git checkout vmaas-0.2
+
+4. Create duplicated instance in same OpenShift project:
+
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-start
+
+5. Ansible playbook creates public routes to manage this new instance and fill it with data.
+
+6. Once the new instance is ready finish the upgrade:
+
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-finish
+
+This command points currently used public routes to the new instance and deletes the old instance.
+
+Note: In case when new release contains routes not present in old release, these routes need to be created manually.
+
 ## Deleting current OpenShift deployment
+
         $ ansible-playbook openshift-deployment.yml --tags down
 
 ## OpenShift additional configuration
