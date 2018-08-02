@@ -1,18 +1,21 @@
 # Reposcan API
 
-## API List
-* **/api/v1/sync/repo**
-  * _GET_ - Synces all repositories previously synced into DB
-  * _POST_ - Synces repositories provided in attached JSON list
-* **/api/v1/sync/cve**
-  * _GET_ - Synces all CVEs.
+## API list
+For full list of API endpoints please refer to Swagger UI (apidoc container).
 
 ## Example commands
     $ curl -d '[{"repos": {"fedora-27-updates": "https://mirrors.nic.cz/fedora/linux/updates/27/x86_64/"}}]' -X POST http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -X GET http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -X GET http://127.0.0.1:8081/api/v1/sync/cve
-    $ curl -X GET http://127.0.0.1:8081/api/v1/sync
+    $ curl -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/repos
+    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync/repo
+    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync/cve
+    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync
+
+## Authenticated usage
+- for production use
+- grants manage permissions to users located in `RedHatInsights` organization (users membership has to be public)
+- using personal Github token with `read:user` permission
+
+        $ curl -H "Authorization: token <github token here>" -X PUT http://127.0.0.1:8081/api/v1/sync
 
 ## Input JSON example
 ```json
