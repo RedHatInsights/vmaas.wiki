@@ -18,9 +18,6 @@
 
         $ git push origin vmaas-0.1 && git push origin v0.1
 
-4. Images with tag `0.1` will be automatically built and pushed to Docker Hub (https://hub.docker.com/u/vmaas/).
-   - Future pushes into `vmaas-0.1` branch will rebuild these images.
-
 ## Example OpenShift deployment of version 0.1
 1. Make sure images with tag `0.1` are already pushed to Docker Hub (https://hub.docker.com/u/vmaas/).
 2. Switch to `vmaas-0.1` branch:
@@ -36,16 +33,16 @@
 
         $ ansible-playbook openshift-deployment.yml --tags up
 
-- In future, version `0.1` may get updated with some hotfixes and images rebuilt. Images already deployed in OpenShift instance may not get updated from Docker Hub automatically by default, to update them manually run:
+- In future, version `0.1` may get updated with some hotfixes, to rebuild images in OpenShift run:
 
-        $ ansible-playbook openshift-deployment.yml --tags update-images
+        $ ansible-playbook openshift-deployment.yml --tags rebuild-images
 
 ## Example OpenShift upgrade from version 0.1 to version 0.2
 1. Create the new release:
 
         $ ./scripts/new-release.sh 0.2
 
-2. Push to Git repo to get images built and available in Docker Hub:
+2. Push to Git repo:
 
         $ git push origin vmaas-0.2 && git push origin v0.2
 
@@ -62,6 +59,10 @@
 6. Once the new instance is ready finish the upgrade:
 
         $ ansible-playbook openshift-deployment.yml --tags upgrade-finish
+
+7. Once the new version is running fine for some time, permanently delete the old instance:
+
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-cleanup
 
 This command points currently used public routes to the new instance and deletes the old instance.
 
