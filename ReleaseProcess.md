@@ -19,17 +19,16 @@
         $ git push origin vmaas-0.1 && git push origin v0.1
 
 ## Example OpenShift deployment of version 0.1
-1. Make sure images with tag `0.1` are already pushed to Docker Hub (https://hub.docker.com/u/vmaas/).
-2. Switch to `vmaas-0.1` branch:
+1. Switch to `vmaas-0.1` branch:
 
         $ git checkout vmaas-0.1
 
-3. Login into target OpenShift instance and project:
+2. Login into target OpenShift instance and project:
 
         $ oc login ...
         $ oc project ...
 
-4. Run command:
+3. Run command:
 
         $ ansible-playbook openshift-deployment.yml --tags up
 
