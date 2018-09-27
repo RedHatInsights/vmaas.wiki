@@ -32,7 +32,7 @@
 
         $ ansible-playbook openshift-deployment.yml --tags up
 
-- In future, version `0.1` may get updated with some hotfixes, to rebuild images in OpenShift run:
+- In future, version `vmaas-0.1` branch may get updated with some hotfixes, to rebuild images in OpenShift run:
 
         $ ansible-playbook openshift-deployment.yml --tags rebuild-images
 
