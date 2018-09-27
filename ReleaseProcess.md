@@ -68,7 +68,7 @@ This command points currently used public routes to the new instance and deletes
 
 Note: In case when new release contains routes not present in old release, these routes need to be created manually.
 
-## Deleting current OpenShift deployment
+## Deleting OpenShift deployment
 
         $ ansible-playbook openshift-deployment.yml --tags down
 
