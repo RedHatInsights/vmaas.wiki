@@ -70,6 +70,8 @@ Note: In case when new release contains routes not present in old release, these
 
 ## Deleting OpenShift deployment
 
+_**NOTE: THIS DELETES EVERYTHING IN YOUR PROJECT - DO NOT DO THIS unless you are REALLY SURE it's what you want to do!**_
+
         $ ansible-playbook openshift-deployment.yml --tags down -e app_id=X
 
 ## OpenShift additional configuration
