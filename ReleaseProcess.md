@@ -7,6 +7,7 @@
    - Tag `v$VERSION` is created on current commit.
    - New branch `vmaas-$VERSION` and one commit updating release configuration are created.
 - Run `git push` command found in the `scripts/new-release.sh` script output.
+- In order to stand up new-version while old-version is still running, the ansible playbook relies on an "app_id" to know what it needs to be working with. app_id can be anything, the easiest thing to do is just use a sequence number. As an example - if the last deployed version in environment has app_id=1, for new version just use app_id=2
 
 ## Example release of version 0.1
 1. Switch to root git directory in `master` branch matching with `origin/master`.
@@ -30,11 +31,11 @@
 
 3. Run command:
 
-        $ ansible-playbook openshift-deployment.yml --tags up
+        $ ansible-playbook openshift-deployment.yml --tags up -e app_id=X
 
 - In future, version `vmaas-0.1` branch may get updated with some hotfixes, to rebuild images in OpenShift run:
 
-        $ ansible-playbook openshift-deployment.yml --tags rebuild-images
+        $ ansible-playbook openshift-deployment.yml --tags rebuild-images -e app_id=X
 
 ## Example OpenShift upgrade from version 0.1 to version 0.2
 1. Create the new release:
@@ -51,17 +52,17 @@
 
 4. Create duplicated instance in same OpenShift project:
 
-        $ ansible-playbook openshift-deployment.yml --tags upgrade-start
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-start -e app_id=2 
 
 5. Ansible playbook creates public routes to manage this new instance and fill it with data.
 
 6. Once the new instance is ready finish the upgrade:
 
-        $ ansible-playbook openshift-deployment.yml --tags upgrade-finish
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-finish -e app_id=2 
 
 7. Once the new version is running fine for some time, permanently delete the old instance:
 
-        $ ansible-playbook openshift-deployment.yml --tags upgrade-cleanup
+        $ ansible-playbook openshift-deployment.yml --tags upgrade-cleanup -e app_id=2 
 
 This command points currently used public routes to the new instance and deletes the old instance.
 
@@ -69,7 +70,7 @@ Note: In case when new release contains routes not present in old release, these
 
 ## Deleting OpenShift deployment
 
-        $ ansible-playbook openshift-deployment.yml --tags down
+        $ ansible-playbook openshift-deployment.yml --tags down -e app_id=X
 
 ## OpenShift additional configuration
 - HAProxy timeout increase (prevents HTTP 504 Gateway Timeout errors)
