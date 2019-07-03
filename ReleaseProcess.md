@@ -60,7 +60,9 @@
 
         $ ansible-playbook openshift-deployment.yml --tags upgrade-finish -e app_id=2 
 
-7. Once the new version is running fine for some time, permanently delete the old instance:
+7. **IMPORTANT: Change configuration of ALL [Vulnerability Engine](https://github.com/RedHatInsights/vulnerability-engine) services to use newly deployed version.**
+
+8. Once the new version is running fine for some time, permanently delete the old instance:
 
         $ ansible-playbook openshift-deployment.yml --tags upgrade-cleanup -e app_id=2 
 
