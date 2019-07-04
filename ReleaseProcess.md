@@ -60,7 +60,7 @@
 
         $ ansible-playbook openshift-deployment.yml --tags upgrade-finish -e app_id=2 
 
-7. **IMPORTANT: Change configuration of ALL [Vulnerability Engine](https://github.com/RedHatInsights/vulnerability-engine) services to use newly deployed version.**
+7. **IMPORTANT: Change configuration of ALL [Vulnerability Engine](https://github.com/RedHatInsights/vulnerability-engine) services to use newly deployed version. Also trigger system re-evaluation (use internal API of vmaas-sync service) to check if there are any updated repos (compared to previous VMaaS version).**
 
 8. Once the new version is running fine for some time, permanently delete the old instance:
 
