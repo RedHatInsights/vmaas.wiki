@@ -11,7 +11,7 @@ For full list of API endpoints please refer to Swagger UI (apidoc container).
     $ curl -X PUT http://127.0.0.1:8081/api/v1/sync
 
 ## Authenticated usage
-- for production use
+- in non-prod env, any `Authorization` value is accepted
 - grants manage permissions to users located in `RedHatInsights` organization (users membership has to be public)
 - using personal Github token with `read:user` permission
 
