@@ -4,18 +4,18 @@
 For full list of API endpoints please refer to Swagger UI (apidoc container).
 
 ## Example commands
-    $ curl -d '[{"repos": {"fedora-27-updates": "https://mirrors.nic.cz/fedora/linux/updates/27/x86_64/"}}]' -X POST http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/repos
-    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync/cve
-    $ curl -X PUT http://127.0.0.1:8081/api/v1/sync
+    $ curl -H "Authorization: dummy" -d '[{"repos": {"fedora-27-updates": "https://mirrors.nic.cz/fedora/linux/updates/27/x86_64/"}}]' -X POST http://127.0.0.1:8081/api/v1/sync/repo
+    $ curl -H "Authorization: dummy" -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/repos
+    $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync/repo
+    $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync/cve
+    $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync
 
 ## Authenticated usage
 - in non-prod env, any `Authorization` value is accepted
 - grants manage permissions to users located in `RedHatInsights` organization (users membership has to be public)
 - using personal Github token with `read:user` permission
 
-        $ curl -H "Authorization: token <github token here>" -X PUT http://127.0.0.1:8081/api/v1/sync
+        $ curl -H "Authorization: token <github token here>" -X PUT https://reposcan-prod/api/v1/sync
 
 ## Input JSON example
 ```json
@@ -101,4 +101,14 @@ For full list of API endpoints please refer to Swagger UI (apidoc container).
     }
   }
 }]
+```
+
+* Alternatively reading entitlement CDN certificates from env variables
+```
+    ...
+    "ca_cert": "$DEFAULT_CA_CERT",
+    "cert": "$DEFAULT_CLIENT_CERT",
+    "key": "$DEFAULT_CLIENT_KEY",
+    "name" "DEFAULT"
+    ...
 ```
