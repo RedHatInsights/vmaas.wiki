@@ -54,7 +54,7 @@
 
         $ ansible-playbook openshift-deployment.yml --tags upgrade-start -e app_id=2 
 
-5. Ansible playbook creates public routes to manage this new instance and fill it with data.
+5. Ansible playbook creates public routes to manage this new instance and fill it with data [ReposcanApi](https://github.com/RedHatInsights/vmaas/wiki/ReposcanApi).
 
 6. Once the new instance is ready finish the upgrade:
 
