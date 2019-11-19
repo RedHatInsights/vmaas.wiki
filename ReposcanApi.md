@@ -1,5 +1,15 @@
 # Reposcan API
 
+## Syncing repositories
+- automatically from configured Git and using default entitlement certificates, configure following env variables and trigger _PUT /v1/sync_
+  - **REPOLIST_GIT**=https://github.com/RedHatInsights/vmaas-assets.git
+  - **REPOLIST_GIT_TOKEN**=
+  - **REPOLIST_PATH**=repolist.json
+  - **DEFAULT_CA_CERT**=
+  - **DEFAULT_CERT**=
+  - **DEFAULT_KEY**=
+- manually passing input repository list JSON and triggering _PUT /v1/sync_
+
 ## API list
 For full list of API endpoints please refer to Swagger doc.
 
@@ -18,6 +28,7 @@ For full list of API endpoints please refer to Swagger doc.
         $ curl -H "Authorization: token <github token here>" -X PUT https://reposcan-prod/api/v1/sync
 
 ## Input JSON example
+- NOTE: "entitlement_cert" section can be omitted and DEFAULT_CA_CERT, DEFAULT_CERT variables be configured.
 ```json
 [{
   "entitlement_cert": {
@@ -101,14 +112,4 @@ For full list of API endpoints please refer to Swagger doc.
     }
   }
 }]
-```
-
-* Alternatively reading entitlement CDN certificates from env variables
-```
-    ...
-    "ca_cert": "$DEFAULT_CA_CERT",
-    "cert": "$DEFAULT_CLIENT_CERT",
-    "key": "$DEFAULT_CLIENT_KEY",
-    "name" "DEFAULT"
-    ...
 ```
