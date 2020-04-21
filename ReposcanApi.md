@@ -15,7 +15,7 @@ For full list of API endpoints please refer to Swagger doc.
 
 ## Example commands
     $ curl -H "Authorization: dummy" -d '[{"repos": {"fedora-27-updates": "https://mirrors.nic.cz/fedora/linux/updates/27/x86_64/"}}]' -X POST http://127.0.0.1:8081/api/v1/sync/repo
-    $ curl -H "Authorization: dummy" -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/repos
+    $ curl -H "Authorization: dummy" -H "Content-type: application/json" -d @repolist.json -X POST http://127.0.0.1:8081/api/v1/repos
     $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync/repo
     $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync/cve
     $ curl -H "Authorization: dummy" -X PUT http://127.0.0.1:8081/api/v1/sync
